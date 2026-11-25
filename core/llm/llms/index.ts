@@ -24,7 +24,6 @@ import Docker from "./Docker";
 import Fireworks from "./Fireworks";
 import Flowise from "./Flowise";
 import FunctionNetwork from "./FunctionNetwork";
-import Gemini from "./Gemini";
 import Groq from "./Groq";
 import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
 import HuggingFaceTEIEmbeddingsProvider from "./HuggingFaceTEI";
@@ -75,7 +74,6 @@ export const LLMClasses = [
   Cohere,
   CometAPI,
   FunctionNetwork,
-  Gemini,
   Llamafile,
   Moonshot,
   Ollama,
