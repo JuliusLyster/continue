@@ -132,6 +132,14 @@ export const LLMClasses = [
   zAI,
 ];
 
+export function assertAktioLocalProvider(providerName: string) {
+  if (providerName !== "ollama") {
+    throw new Error(
+      `Aktio tillader kun den lokale udbyder "ollama". "${providerName}" er blokeret.`,
+    );
+  }
+}
+
 export async function llmFromDescription(
   desc: JSONModelDescription,
   readFile: (filepath: string) => Promise<string>,
@@ -141,6 +149,7 @@ export async function llmFromDescription(
   llmLogger: ILLMLogger,
   completionOptions?: BaseCompletionOptions,
 ): Promise<BaseLLM | undefined> {
+  assertAktioLocalProvider(desc.provider);
   const cls = LLMClasses.find((llm) => llm.providerName === desc.provider);
 
   if (!cls) {
@@ -189,6 +198,7 @@ export function llmFromProviderAndOptions(
   providerName: string,
   llmOptions: LLMOptions,
 ): ILLM {
+  assertAktioLocalProvider(providerName);
   const cls = LLMClasses.find((llm) => llm.providerName === providerName);
 
   if (!cls) {
